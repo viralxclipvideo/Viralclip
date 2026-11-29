@@ -4,67 +4,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Continue</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f3f5f9;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  min-height:100vh;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-.card{
-  background:white;
-  width:90%;
-  max-width:400px;
-  padding:35px 25px;
-  border-radius:16px;
-  text-align:center;
-  box-shadow:0 5px 25px #0001;
+
+body {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: #000;
 }
-h2{color:#202b40}
-p{color:#687386;line-height:1.6}
-button{
-  background:#1769e0;
-  color:white;
-  border:0;
-  padding:15px 35px;
-  border-radius:8px;
-  font-size:17px;
-  cursor:pointer;
-  width:100%;
+
+#bgVideo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
 }
-#timer{font-weight:bold;color:#1769e0}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.30);
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 30px 20px;
+  padding-bottom: 55px;
+  text-align: center;
+  color: white;
+}
+
+h2 {
+  font-size: 27px;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 5px #000;
+}
+
+p {
+  font-size: 15px;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 5px #000;
+}
+
+#timer {
+  font-weight: bold;
+  color: #ffdf45;
+}
+
+button {
+  width: 100%;
+  max-width: 330px;
+  padding: 16px;
+  background: #1675ee;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+}
 </style>
 </head>
+
 <body>
-<div class="card">
+
+<video id="bgVideo"
+  autoplay muted loop playsinline>
+  <source src="background.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="content">
   <h2>You're Almost There!</h2>
-  <p>Please wait while your destination link is prepared.</p>
-  <p>Redirecting in <span id="timer">5</span> seconds...</p>
-  <button onclick="go()">Continue</button>
+
+  <p>
+    Redirecting in
+    <span id="timer">5</span> seconds
+  </p>
+
+  <p>
+    Continue to childishtanbilliards.com
+  </p>
+
+  <button onclick="go()">
+    Continue
+  </button>
 </div>
 
 <script>
 const destination =
 "https://childishtanbilliards.com/b798sfgeh?key=e531561c86d52c522762acf8108dc844";
 
-function go(){
+function go() {
   window.location.href = destination;
 }
 
 let seconds = 5;
-const countdown = setInterval(function(){
+
+const countdown = setInterval(() => {
   seconds--;
+
   document.getElementById("timer").textContent = seconds;
-  if(seconds <= 0){
+
+  if (seconds <= 0) {
     clearInterval(countdown);
     go();
   }
-},1000);
+}, 1000);
 </script>
+
 </body>
 </html>
