@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Continue</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f5f9;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+.card{
+  background:white;
+  width:90%;
+  max-width:400px;
+  padding:35px 25px;
+  border-radius:16px;
+  text-align:center;
+  box-shadow:0 5px 25px #0001;
+}
+h2{color:#202b40}
+p{color:#687386;line-height:1.6}
+button{
+  background:#1769e0;
+  color:white;
+  border:0;
+  padding:15px 35px;
+  border-radius:8px;
+  font-size:17px;
+  cursor:pointer;
+  width:100%;
+}
+#timer{font-weight:bold;color:#1769e0}
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>You're Almost There!</h2>
+  <p>Please wait while your destination link is prepared.</p>
+  <p>Redirecting in <span id="timer">5</span> seconds...</p>
+  <button onclick="go()">Continue</button>
+</div>
+
+<script>
+const destination =
+"https://childishtanbilliards.com/b798sfgeh?key=e531561c86d52c522762acf8108dc844";
+
+function go(){
+  window.location.href = destination;
+}
+
+let seconds = 5;
+const countdown = setInterval(function(){
+  seconds--;
+  document.getElementById("timer").textContent = seconds;
+  if(seconds <= 0){
+    clearInterval(countdown);
+    go();
+  }
+},1000);
+</script>
+</body>
+</html>
